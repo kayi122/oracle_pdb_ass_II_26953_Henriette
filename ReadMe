@@ -1,0 +1,59 @@
+# Oracle Database Assignment II
+
+**Student Name:** Kayitesi Henriette  
+**Student ID:** 26953  
+**Course:** PL/SQ**Date
+** February 13, 2026
+
+## OverView
+The assignment is all about the creation and management of pluggable database in oracle 21c which i use 
+we were asked to create a user, pdb lifecycle management and Oracle Enterprise Manager (OEM) configuration
+
+## Oracle Environment
+ **Database Version:** Oracle Database 21c Express Edition Release 21.0.0.0.0
+**Platform:** Microsoft Windows x86 64-bit
+ **Pluggable Databases:** XEPDB1, HE_PDB_26953
+
+## Task 1: Create Pluggable Database with User
+
+### Objective
+Create a permanent PDB named `He_pdb_26953` with a user `Henriette_plsqlauca_26953`.
+
+### Commands Used
+ALTER SESSION SET CONTAINER = CDB$ROOT;
+CREATE PLUGGABLE DATABASE He_to_delete_pdb_26953
+ADMIN USER temp_admin IDENTIFIED BY henriette123
+FILE_NAME_CONVERT=('pdbseed','He_to_delete_pdb_26953'); 
+and many more others
+
+## Task 3: Oracle Enterprise Manager (OEM)
+ the objective was to Access and configure Oracle Enterprise Manager to display the database environment and completed PDB tasks.
+
+### Access Details
+- **URL:** https://localhost:5500/em
+- **Username:**  Henriette_plsqlauca_26953)
+
+
+## Challenges Faced and Solutions
+
+### Challenge 1: Insufficient Privileges
+**Issue:** Initially received "ORA-01031: insufficient privileges" when trying to create/delete PDBs.  
+**Solution:** Connected as SYSDBA using `CONNECT system/password AS SYSDBA` to gain necessary privileges.
+
+### Challenge 2: Disk Space
+**Issue:** Encountered "OSD-04008: There is not enough space on the disk" error.  
+**Solution:** Cleaned temporary files and freed up approximately 26 GB of disk space before creating PDBs.
+
+## Key Learnings
+
+1. **Container Database Architecture:** Understanding the difference between CDB$ROOT and PDBs
+2. **Privilege Management:** Importance of SYSDBA privileges for PDB operations
+3. **Resource Management:** Monitoring disk space before database operations
+
+
+## Integrity Statement
+
+I, Kayitesi Henriette (Student ID: 26953), declare that this assignment is my own work. All commands were executed by me, and all screenshots are authentic captures from my Oracle Database environment. I have completed this assignment with integrity and honesty, adhering to academic and professional standards.
+
+**Signature:** Kayitesi Henriette  
+**Date:** February 13, 2026
